@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gym.mapper.EmployeeMapper">
+    <!--    查询所有设员工数量-->
+    <select id="selectTotalCount" resultType="java.lang.Integer">
+        SELECT count(*)
+        FROM employee
+    </select>
+    <!--    查询所有设员工信息-->
+    <select id="findAll" resultType="employee">
+        SELECT *
+        FROM employee
+    </select>
+    <!--    新增员工信息          这个是接收参数     参数      里面的values获取的值从参数get得到-->
+    <insert id="insertEmployee" parameterType="employee">
+        INSERT INTO employee(employee_account,employee_name,employee_gender,
+                             employee_age,entry_time,staff,employee_message)
+        VALUES (#{employeeAccount},#{employeeName},#{employeeGender},
+                #{employeeAge},#{entryTime},#{staff},#{employeeMessage})
+    </insert>
+    <delete id="deleteByEmployee" parameterType="java.lang.Integer">
+        DELETE
+        FROM employee
+        WHERE employee_account = #{employeeAccount}
+    </delete>
+
+<!--    修改的时候不要把时间也修改了   修改时要先获取到要修改的信息在下面就有-->
+    <update id="updateMemberByEmployeeAccount" parameterType="employee">
+        UPDATE employee
+        SET employee_account = #{employeeAccount},
+            employee_name = #{employeeName},
+            employee_gender = #{employeeGender},
+            employee_age = #{employeeAge},
+            staff  = #{staff},
+            employee_message = #{employeeMessage}
+        WHERE employee_account = #{employeeAccount}
+    </update>
+<!--    根据账号查询信息-->
+    <select id="selectByEmployeeAccount" parameterType="java.lang.Integer" resultType="employee">
+        SELECT *
+        FROM employee
+        WHERE employee_account = #{employeeAccount}
+    </select>
+</mapper>

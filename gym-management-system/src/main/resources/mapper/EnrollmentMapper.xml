@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gym.mapper.EnrollmentMapper">
+
+    <select id="findAll" resultType="enrollment">
+        SELECT e.order_id, e.member_account, e.course_id, e.enroll_time, e.order_status,
+               m.member_name, c.course_name
+        FROM enrollment e
+        LEFT JOIN memder m ON e.member_account = m.member_account
+        LEFT JOIN course c ON e.course_id = c.course_id
+        ORDER BY e.order_id DESC
+    </select>
+
+    <select id="findByMemberAccount" parameterType="java.lang.Integer" resultType="enrollment">
+        SELECT e.order_id, e.member_account, e.course_id, e.enroll_time, e.order_status,
+               m.member_name, c.course_name
+        FROM enrollment e
+        LEFT JOIN memder m ON e.member_account = m.member_account
+        LEFT JOIN course c ON e.course_id = c.course_id
+        WHERE e.member_account = #{memberAccount}
+        ORDER BY e.order_id DESC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultType="enrollment">
+        SELECT e.order_id, e.member_account, e.course_id, e.enroll_time, e.order_status,
+               m.member_name, c.course_name
+        FROM enrollment e
+        LEFT JOIN memder m ON e.member_account = m.member_account
+        LEFT JOIN course c ON e.course_id = c.course_id
+        WHERE e.order_id = #{orderId}
+    </select>
+
+    <select id="selectByMemberAndCourse" resultType="enrollment">
+        SELECT * FROM enrollment
+        WHERE member_account = #{param1} AND course_id = #{param2} AND order_status = '已报名'
+    </select>
+
+    <insert id="insertEnrollment" parameterType="enrollment" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO enrollment(member_account, course_id, enroll_time, order_status)
+        VALUES (#{memberAccount}, #{courseId}, #{enrollTime}, #{orderStatus})
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE enrollment SET order_status = #{param2} WHERE order_id = #{param1}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM enrollment WHERE order_id = #{orderId}
+    </delete>
+</mapper>

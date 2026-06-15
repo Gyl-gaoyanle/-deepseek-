@@ -1,0 +1,121 @@
+-- =============================================
+-- 健身房管理系统 - 完整数据库脚本
+-- =============================================
+
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS gym_management_system;
+USE gym_management_system;
+
+-- =============================================
+-- 1. 管理员表
+-- =============================================
+CREATE TABLE IF NOT EXISTS admin (
+    admin_account INT PRIMARY KEY COMMENT '管理员账号',
+    admin_password VARCHAR(100) NOT NULL COMMENT '管理员密码'
+);
+
+-- =============================================
+-- 2. 员工表
+-- =============================================
+CREATE TABLE IF NOT EXISTS employee (
+    employee_account INT PRIMARY KEY COMMENT '员工账号',
+    employee_name VARCHAR(50) NOT NULL COMMENT '员工姓名',
+    employee_gender VARCHAR(10) COMMENT '员工性别',
+    employee_age INT COMMENT '员工年龄',
+    entry_time DATE COMMENT '入职时间',
+    staff VARCHAR(50) COMMENT '职位',
+    employee_message TEXT COMMENT '员工备注'
+);
+
+-- =============================================
+-- 3. 会员表
+-- =============================================
+CREATE TABLE IF NOT EXISTS memder (
+    member_account INT PRIMARY KEY COMMENT '会员账号',
+    member_password VARCHAR(100) NOT NULL COMMENT '会员密码',
+    member_name VARCHAR(50) NOT NULL COMMENT '会员姓名',
+    member_gender VARCHAR(10) COMMENT '会员性别',
+    member_age INT COMMENT '会员年龄',
+    member_height INT COMMENT '身高(cm)',
+    member_weight INT COMMENT '体重(kg)',
+    member_phone BIGINT COMMENT '手机号',
+    card_time DATE COMMENT '办卡时间',
+    card_class INT COMMENT '卡类型',
+    card_next_class INT COMMENT '剩余次数'
+);
+
+-- =============================================
+-- 4. 设备表
+-- =============================================
+CREATE TABLE IF NOT EXISTS equipment (
+    equipment_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '设备编号',
+    equipment_name VARCHAR(100) NOT NULL COMMENT '设备名称',
+    equipment_location VARCHAR(100) COMMENT '设备位置',
+    equipment_status VARCHAR(20) COMMENT '设备状态',
+    equipment_message TEXT COMMENT '设备备注'
+);
+
+-- =============================================
+-- 5. 课程表
+-- =============================================
+CREATE TABLE IF NOT EXISTS course (
+    course_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '课程编号',
+    course_name VARCHAR(100) NOT NULL COMMENT '课程名称',
+    coach_name VARCHAR(50) COMMENT '教练姓名',
+    course_time VARCHAR(100) COMMENT '上课时间',
+    course_location VARCHAR(100) COMMENT '上课地点',
+    max_capacity INT DEFAULT 30 COMMENT '最大人数',
+    enrolled_count INT DEFAULT 0 COMMENT '已报名人数',
+    course_price DECIMAL(10,2) COMMENT '课程价格',
+    course_status VARCHAR(20) DEFAULT '开放' COMMENT '课程状态',
+    course_message TEXT COMMENT '课程备注'
+);
+
+-- =============================================
+-- 6. 报名订单表
+-- =============================================
+CREATE TABLE IF NOT EXISTS enrollment (
+    order_id INT PRIMARY KEY AUTO_INCREMENT COMMENT '订单编号',
+    member_account INT NOT NULL COMMENT '会员账号',
+    course_id INT NOT NULL COMMENT '课程编号',
+    enroll_time DATETIME COMMENT '报名时间',
+    order_status VARCHAR(20) DEFAULT '已报名' COMMENT '订单状态'
+);
+
+-- =============================================
+-- 测试数据插入
+-- =============================================
+
+-- 1. 管理员数据
+INSERT INTO admin (admin_account, admin_password) VALUES
+(1001, '123456'),
+(1002, '123456'),
+(1003, '123456');
+
+-- 2. 员工数据
+INSERT INTO employee (employee_account, employee_name, employee_gender, employee_age, entry_time, staff, employee_message) VALUES
+(10101001, '张伟', '男', 28, '2023-01-15', '私人教练', '擅长增肌减脂'),
+(10101002, '李芳', '女', 25, '2023-03-20', '瑜伽教练', '高级瑜伽导师'),
+(10101003, '王强', '男', 32, '2022-08-10', '店长', '负责门店运营'),
+(10101004, '刘娜', '女', 26, '2023-06-01', '前台', '负责接待');
+
+-- 3. 会员数据
+INSERT INTO memder (member_account, member_password, member_name, member_gender, member_age, member_height, member_weight, member_phone, card_time, card_class, card_next_class) VALUES
+(20010001, '123456', '赵明', '男', 30, 175, 70, 13800138001, '2024-01-01', 1, 30),
+(20010002, '123456', '孙丽', '女', 28, 165, 55, 13800138002, '2024-01-05', 2, 20),
+(20010003, '123456', '周杰', '男', 35, 180, 80, 13800138003, '2024-01-10', 1, 25),
+(20010004, '123456', '吴敏', '女', 22, 160, 48, 13800138004, '2024-02-01', 3, 40);
+
+-- 4. 设备数据
+INSERT INTO equipment (equipment_name, equipment_location, equipment_status, equipment_message) VALUES
+('跑步机', '有氧区', '正常', '2023年购入'),
+('椭圆机', '有氧区', '正常', '2023年购入'),
+('动感单车', '单车房', '正常', '每周一维护'),
+('卧推架', '力量区', '正常', '需定期检查');
+
+-- 5. 课程数据
+INSERT INTO course (course_name, coach_name, course_time, course_location, max_capacity, enrolled_count, course_price, course_status, course_message) VALUES
+('增肌力量训练', '张伟', '周一/三/五 18:00-19:00', '力量区', 20, 0, 199.00, '开放', '适合有一定基础的会员'),
+('瑜伽塑形', '李芳', '周二/四 19:00-20:00', '瑜伽室', 25, 0, 159.00, '开放', '零基础可参加'),
+('HIIT燃脂', '张伟', '周六 10:00-11:00', '有氧区', 30, 0, 99.00, '开放', '高强度间歇训练'),
+('动感单车', '王强', '周日 09:00-10:00', '单车房', 20, 0, 79.00, '开放', '有氧耐力训练');

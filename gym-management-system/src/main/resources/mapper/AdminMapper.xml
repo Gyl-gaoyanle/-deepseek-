@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--resultType是返回类型.其中admin报红但是没有问题,重启可能会好,也可与换成com.gym.pojo.Admin他对应的就是admin
+因为我们在application.properties有mybatis.type-aliases-package=com.gym.pojo-->
+<!--查询是否有这个账户和密码-->
+<mapper namespace="com.gym.mapper.AdminMapper">
+    <!--查询是否有这个账户和密码-->
+    <select id="selectByAccountAndPassword" resultType="admin">
+        SELECT *
+        FROM admin
+        WHERE admin_account = #{adminAccount}
+        AND admin_password = #{adminPassword}
+    </select>
+</mapper>

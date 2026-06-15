@@ -1,0 +1,20 @@
+package com.gym.pojo;
+
+import lombok.Data;
+
+//会员
+@Data
+public class Member {
+
+    private Integer memberAccount;
+    private String memberPassword;
+    private String memberName;
+    private String memberGender;
+    private Integer memberAge;
+    private Integer memberHeight;
+    private Integer memberWeight;
+    private Long memberPhone;
+    private String cardTime;
+    private Integer cardClass;
+    private Integer cardNextClass;
+}
